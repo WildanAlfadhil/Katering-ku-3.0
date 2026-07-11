@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scroll behavior for target sections */
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-color: #0D211C;
+    color: #ece1d1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light Mode Overrides */
+html.light body { background-color: #faf9f8 !important; color: #1a1c1c !important; }
+html.light .bg-background { background-color: #faf9f8 !important; }
+html.light .bg-background\/80 { background-color: rgba(250, 249, 248, 0.8) !important; }
+html.light .bg-surface { background-color: #faf9f8 !important; }
+html.light .bg-surface-variant { background-color: #e3e2e1 !important; }
+html.light .bg-surface-variant\/20 { background-color: rgba(227, 226, 225, 0.2) !important; }
+html.light .bg-surface-variant\/30 { background-color: rgba(227, 226, 225, 0.3) !important; }
+html.light .bg-surface-variant\/40 { background-color: rgba(227, 226, 225, 0.4) !important; }
+html.light .bg-surface-container { background-color: #eeeeed !important; }
+html.light .text-primary { color: #795900 !important; }
+html.light .bg-primary { background-color: #795900 !important; color: #ffffff !important; }
+html.light .bg-primary\/10 { background-color: rgba(121, 89, 0, 0.1) !important; }
+html.light .bg-primary\/20 { background-color: rgba(121, 89, 0, 0.2) !important; }
+html.light .bg-primary\/25 { background-color: rgba(121, 89, 0, 0.25) !important; }
+html.light .border-primary { border-color: #795900 !important; }
+html.light .border-primary\/20 { border-color: rgba(121, 89, 0, 0.2) !important; }
+html.light .border-primary\/25 { border-color: rgba(121, 89, 0, 0.25) !important; }
+html.light .border-border-subtle { border-color: #d3c5ac !important; }
+html.light .border-border-subtle\/20 { border-color: rgba(211, 197, 172, 0.2) !important; }
+html.light .border-border-subtle\/30 { border-color: rgba(211, 197, 172, 0.3) !important; }
+html.light .border-border-subtle\/40 { border-color: rgba(211, 197, 172, 0.4) !important; }
+html.light .border-border-subtle\/50 { border-color: rgba(211, 197, 172, 0.5) !important; }
+html.light .border-border-subtle\/60 { border-color: rgba(211, 197, 172, 0.6) !important; }
+html.light .text-text-secondary { color: #4f4633 !important; }
+html.light .text-text-secondary\/80 { color: rgba(79, 70, 51, 0.8) !important; }
+html.light .text-on-surface { color: #1a1c1c !important; }
+html.light .text-on-background { color: #1a1c1c !important; }
+html.light .text-background { color: #faf9f8 !important; }
+html.light .text-text-accent { color: #6c4f00 !important; }
+html.light .text-on-surface-variant { color: #4f4633 !important; }
+html.light .hero-overlay {
+    background-image: linear-gradient(to bottom, rgba(250, 249, 248, 1) 0%, rgba(250, 249, 248, 0.9) 50%, rgba(250, 249, 248, 0) 100%) !important;
+}
+@media (min-width: 768px) {
+    html.light .hero-overlay {
+        background-image: linear-gradient(to right, rgba(250, 249, 248, 1) 0%, rgba(250, 249, 248, 0.95) 40%, rgba(250, 249, 248, 0) 60%) !important;
+    }
+}
+html.light .bottom-fade-overlay {
+    background-image: linear-gradient(to top, rgba(250, 249, 248, 1) 0%, rgba(250, 249, 248, 0) 100%) !important;
+}
+html.light .from-primary\/80 { --tw-gradient-from: rgba(121, 89, 0, 0.8) !important; --tw-gradient-to: rgba(121, 89, 0, 0) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+html.light .to-primary { --tw-gradient-to: #795900 !important; }
+html.light .hover\:text-primary:hover { color: #795900 !important; }
+html.light .hover\:bg-surface-variant:hover { background-color: #e3e2e1 !important; }
+html.light .hover\:text-on-surface:hover { color: #1a1c1c !important; }
+html.light .hover\:bg-primary:hover { background-color: #795900 !important; color: #ffffff !important; }
+html.light .hover\:text-background:hover { color: #faf9f8 !important; }
+html.light .hover\:text-text-accent:hover { color: #6c4f00 !important; }
+html.light .hover\:border-primary\/20:hover { border-color: rgba(121, 89, 0, 0.2) !important; }
+html.light .divide-border-subtle\/30 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(211, 197, 172, 0.3) !important; }
+html.light .bg-black\/75 { background-color: rgba(0, 0, 0, 0.5) !important; }
+
+/* Auth Pages Overrides */
+html.light .text-text-primary { color: #1a1c1c !important; }
+html.light .bg-primary-container { background-color: #fbbf24 !important; color: #6c4f00 !important; }
+html.light .text-on-primary-container { color: #6c4f00 !important; }
+html.light .focus\:border-primary-container:focus { border-color: #fbbf24 !important; }
+html.light .focus\:ring-primary-container:focus { --tw-ring-color: #fbbf24 !important; }
+html.light .text-text-secondary\/30 { color: rgba(79, 70, 51, 0.3) !important; }
+html.light .text-text-secondary\/40 { color: rgba(79, 70, 51, 0.4) !important; }
+html.light .via-primary-container\/40 { --tw-gradient-stops: var(--tw-gradient-from), rgba(251, 191, 36, 0.4), var(--tw-gradient-to) !important; }
+html.light .bg-primary\/5 { background-color: rgba(121, 89, 0, 0.05) !important; }
+html.light .bg-secondary\/5 { background-color: rgba(49, 100, 122, 0.05) !important; }
+html.light .hover\:text-text-primary:hover { color: #1a1c1c !important; }
+html.light .shadow-primary-container\/10 { --tw-shadow-color: rgba(251, 191, 36, 0.1) !important; --tw-shadow: var(--tw-shadow-colored) !important; }
+html.light .placeholder\:text-text-secondary\/30::placeholder { color: rgba(79, 70, 51, 0.3) !important; }
+html.light .group:focus-within .group-focus-within\:text-primary { color: #795900 !important; }
+
+.modal-enter-active,
+.modal-leave-active {
+    transition: opacity 0.25s ease;
+}
+.modal-enter-from,
+.modal-leave-to {
+    opacity: 0;
+}

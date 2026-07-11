@@ -1,0 +1,168 @@
+<script setup>
+import CustomerLayout from '@/Layouts/CustomerLayout.vue';
+import { Head } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { Bar } from 'vue-chartjs';
+import { Chart as ChartJS, Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale } from 'chart.js';
+
+ChartJS.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale);
+
+const props = defineProps({
+    totalOrders: Number,
+    favoriteMenus: Array,
+    testimonials: Array,
+});
+
+const formatPrice = (price) => {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    }).format(price);
+};
+
+const formatDate = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return new Intl.DateTimeFormat('id-ID', {
+        dateStyle: 'medium',
+    }).format(date);
+};
+
+// Chart Data
+const chartData = computed(() => {
+    return {
+        labels: props.favoriteMenus.map(menu => menu.name),
+        datasets: [
+            {
+                label: 'Total Terjual',
+                backgroundColor: '#FBBF24',
+                borderRadius: 4,
+                data: props.favoriteMenus.map(menu => menu.total_sold),
+            }
+        ]
+    };
+});
+
+const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            display: false,
+        },
+        tooltip: {
+            backgroundColor: '#1E293B',
+            titleFont: { size: 14, family: 'Outfit' },
+            bodyFont: { size: 13, family: 'Outfit' },
+            padding: 12,
+            cornerRadius: 8,
+        }
+    },
+    scales: {
+        y: {
+            beginAtZero: true,
+            grid: {
+                color: 'rgba(200, 200, 200, 0.1)',
+            },
+            ticks: {
+                stepSize: 1,
+            }
+        },
+        x: {
+            grid: {
+                display: false,
+            }
+        }
+    }
+};
+</script>
+
+<template>
+    <Head title="Dashboard" />
+
+    <CustomerLayout>
+        <template #header>
+            <h2 class="text-xl font-bold leading-tight text-primary">
+                Dashboard
+            </h2>
+        </template>
+
+        <div class="py-6 sm:py-8 h-full">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+                
+                <!-- Welcome & Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-surface rounded-2xl p-6 border border-border-subtle shadow-sm flex flex-col justify-center">
+                        <h3 class="text-lg font-semibold text-text-secondary">Selamat Datang,</h3>
+                        <p class="text-2xl font-bold text-on-surface mt-1">{{ $page.props.auth.user.name }}</p>
+                        <p class="text-sm text-text-secondary mt-2">Ini adalah ringkasan aktivitas katering Anda.</p>
+                    </div>
+
+                    <div class="bg-primary/10 rounded-2xl p-6 border border-primary/20 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-semibold text-primary">Total Pesanan Anda</p>
+                            <p class="text-4xl font-bold text-on-surface mt-2">{{ totalOrders }}</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined text-3xl">shopping_bag</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Chart Section -->
+                    <div class="lg:col-span-2 bg-surface rounded-2xl p-6 border border-border-subtle shadow-sm">
+                        <h3 class="text-lg font-bold text-on-surface mb-6 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">trending_up</span>
+                            Menu Terfavorit (Global)
+                        </h3>
+                        <div class="relative h-72 w-full">
+                            <Bar v-if="favoriteMenus.length > 0" :data="chartData" :options="chartOptions" />
+                            <div v-else class="w-full h-full flex items-center justify-center text-text-secondary">
+                                Belum ada data pesanan.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonials -->
+                    <div class="bg-surface rounded-2xl p-6 border border-border-subtle shadow-sm flex flex-col">
+                        <h3 class="text-lg font-bold text-on-surface mb-6 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">chat</span>
+                            Testimoni Terbaru
+                        </h3>
+                        
+                        <div v-if="testimonials.length > 0" class="flex-1 overflow-y-auto pr-2">
+                            <div v-for="(testi, index) in testimonials" :key="testi.id" 
+                                class="py-4"
+                                :class="index !== testimonials.length - 1 ? 'border-b border-border-subtle/50' : ''"
+                            >
+                                <div class="flex justify-between items-start">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary text-sm font-bold shrink-0 shadow-sm">
+                                            {{ testi.avatar_text || testi.name.substring(0,2).toUpperCase() }}
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-on-surface leading-tight">{{ testi.name }}</p>
+                                            <p class="text-[10px] text-text-secondary">{{ formatDate(testi.created_at) }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center text-primary">
+                                        <span class="material-symbols-outlined text-sm font-fill" style="font-variation-settings: 'FILL' 1;">star</span>
+                                        <span class="text-xs font-bold ml-0.5">{{ testi.rating }}</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-text-secondary mt-3 line-clamp-3">"{{ testi.review }}"</p>
+                            </div>
+                        </div>
+                        <div v-else class="flex-1 flex items-center justify-center text-text-secondary">
+                            Belum ada testimoni.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </CustomerLayout>
+</template>

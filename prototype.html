@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kateringku - Artisanal Home Catering</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface-container": "#241f15",
+                        "secondary-fixed-dim": "#eac33e",
+                        "surface-container-low": "#201b11",
+                        "surface-container-lowest": "#120e06",
+                        "on-primary-fixed-variant": "#5c4300",
+                        "on-secondary-container": "#3a2d00",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#b6edff",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#363025",
+                        "on-tertiary-fixed": "#001f27",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#003641",
+                        "primary-fixed-dim": "#f9bd22",
+                        "background": "#0D211C",
+                        "surface-container-high": "#2f291f",
+                        "surface": "#162C26",
+                        "tertiary-container": "#34daff",
+                        "text-accent": "#FDE68A",
+                        "tertiary-fixed": "#afecff",
+                        "on-error": "#690005",
+                        "surface-tint": "#f9bd22",
+                        "inverse-primary": "#795900",
+                        "primary-fixed": "#ffdf9f",
+                        "outline": "#9c8f79",
+                        "secondary-fixed": "#ffe086",
+                        "on-tertiary-container": "#005c6e",
+                        "outline-variant": "#4f4633",
+                        "on-primary": "#402d00",
+                        "secondary": "#eac33e",
+                        "on-surface": "#ece1d1",
+                        "surface-dim": "#17130a",
+                        "border-subtle": "#2A403A",
+                        "secondary-container": "#b59200",
+                        "primary-container": "#fbbf24",
+                        "text-secondary": "#9CA3AF",
+                        "on-tertiary-fixed-variant": "#004e5d",
+                        "on-secondary-fixed": "#231b00",
+                        "primary": "#ffe1a7",
+                        "surface-container-highest": "#3a3429",
+                        "surface-bright": "#3f382d",
+                        "on-primary-fixed": "#261a00",
+                        "text-primary": "#F3F4F6",
+                        "on-secondary": "#3c2f00",
+                        "on-surface-variant": "#d3c5ac",
+                        "surface-variant": "#3a3429",
+                        "inverse-surface": "#ece1d1",
+                        "on-primary-container": "#6c4f00",
+                        "on-background": "#ece1d1",
+                        "tertiary-fixed-dim": "#30d8fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "h2": ["\"Playfair Display\", serif"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-sm": ["\"Lato\", sans-serif"],
+                        "body-md": ["\"Lato\", sans-serif"],
+                        "h1": ["\"Playfair Display\", serif"],
+                        "headline-xl-mobile": ["Playfair Display"],
+                        "h3": ["\"Playfair Display\", serif"],
+                        "headline-xl": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "h2": ["2.5rem", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-sm": ["0.875rem", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-md": ["1rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h1": ["3.5rem", { "lineHeight": "1.1", "fontWeight": "700" }],
+                        "headline-xl-mobile": ["40px", { "lineHeight": "1.1", "fontWeight": "700" }],
+                        "h3": ["1.5rem", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-xl": ["56px", { "lineHeight": "1.1", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0D211C;
+            color: #ece1d1;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-md transition-all duration-300 ease-in-out">
+        <div class="flex justify-between items-center px-lg py-md max-w-7xl mx-auto">
+            <div class="font-h3 text-h3 text-primary italic tracking-tight">Kateringku</div>
+            <div class="hidden md:flex gap-lg items-center">
+                <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md transition-colors duration-300 ease-in-out hover:opacity-80"
+                    href="#">Beranda</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md hover:opacity-80 transition-opacity"
+                    href="#menu">Menu</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md hover:opacity-80 transition-opacity"
+                    href="#testimonials">Testimonials</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md hover:opacity-80 transition-opacity"
+                    href="#location">Our Location</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md hover:opacity-80 transition-opacity"
+                    href="#contact">Contact Us</a>
+            </div>
+            <button
+                class="bg-primary text-background px-lg py-sm rounded-lg font-label-sm hover:opacity-80 transition-opacity">Order
+                Now</button>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <header class="pt-[120px] pb-3xl px-lg max-w-7xl mx-auto min-h-screen flex items-center">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2xl items-center w-full">
+            <div class="flex flex-col gap-lg z-10">
+                <h1 class="font-h1 text-h1 text-primary">Sajian Istimewa untuk Momen Keluarga Anda</h1>
+                <p class="font-body-md text-body-md text-text-secondary max-w-md">Katering premium rumahan dengan cita
+                    rasa autentik dan penyajian elegan, khusus untuk merayakan kebersamaan bersama orang terkasih.</p>
+                <div class="mt-md">
+                    <button
+                        class="bg-primary text-background px-lg py-md rounded-lg font-label-sm font-bold shadow-[0_4px_14px_0_rgba(251,191,36,0.39)] hover:shadow-[0_6px_20px_rgba(251,191,36,0.23)] hover:bg-white transition duration-200">Lihat
+                        Menu</button>
+                </div>
+            </div>
+            <div class="relative w-full h-[500px] rounded-xl overflow-hidden shadow-2xl">
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10">
+                </div>
+                <img alt="Nasi Tumpeng" class="object-cover w-full h-full"
+                    data-alt="A highly detailed, professional food photography shot of Nasi Tumpeng, a traditional Indonesian cone-shaped yellow rice dish surrounded by assorted side dishes like fried chicken, tempeh, and vegetables. Presented on a woven bamboo tray over a dark green linen tablecloth. The lighting is moody, directional, and cinematic, creating an elegant, premium catering aesthetic. Rich colors, sharp focus, fine dining at home atmosphere."
+                    src="https://lh3.googleusercontent.com/aida/AP1WRLsV6hTTWQ_qO2ZZCKAMnVOhf1ogye88-UWQyWoZMp-mLDJD_kkvGkCvzMFQpbkQP058vaIJDEJMXv_nIJ5NZVFK9KYol-1MPVJ4vZv83zXMSkVjrs_LxPhVaEfdPGFlanPigPWq5E1pOv_Tiyojcd1P_LZbrPMNSBMKL-7ENtgNP6ATxPbXx62XXzszs1vEdM4kfaxrd5PfTx7pPrgM14uB0CUQAnYBoeBRP5WEU3t9ZxR45XBTF3nYDF_w" />
+            </div>
+        </div>
+    </header>
+    <!-- Menu Section -->
+    <section class="py-3xl px-lg max-w-7xl mx-auto" id="menu">
+        <div class="text-center mb-2xl">
+            <h2 class="font-h2 text-h2 text-primary mb-sm">Culinary Masterpieces</h2>
+            <p class="font-body-md text-body-md text-text-secondary">Pilihan sajian terbaik untuk setiap perayaan.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+            <!-- Card 1 -->
+            <div
+                class="bg-surface rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.2)] border border-border-subtle group hover:-translate-y-1 transition-transform duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img alt="Nasi Arab"
+                        class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                        data-alt="A close-up, high-end food photograph of Nasi Arab (Middle Eastern spiced rice) with tender roasted meat, garnished with fried onions and nuts. Served on an ornate dark plate with small bowls of yogurt and tomato salsa on the side. The scene is lit by warm, ambient candle light against a dark, moody background, conveying a luxurious, exotic dining experience."
+                        src="https://lh3.googleusercontent.com/aida/AP1WRLvl_H7onWCcK3sL4lV54v491SuNNUQjPu06gG_5w_bi48eHWGAkEq3xLK3gtexJvfF-1X9snfU60nph4oLO74W3vFncrz8wMKtM4MLjbrdM3SnweCZokCjcWSghw5WGlqrlXfJhR3xV4AdTECcr1aptGUKf1PW7yKiKjPwc36RRUZxyqXeOI5WykgHwmMrghfZtjGk-VQVhpt4Pc80bLjghPCqmTx44QfSZKfZS76L2WQkf1AM6bOifjEce" />
+                    <div
+                        class="absolute top-md right-md bg-surface-container px-sm py-xs rounded-full flex items-center gap-xs shadow-md border border-border-subtle">
+                        <span class="material-symbols-outlined text-text-accent text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="font-label-sm text-on-surface">4.8</span>
+                    </div>
+                </div>
+                <div class="p-lg flex flex-col gap-md">
+                    <h3 class="font-h3 text-h3 text-text-accent">Nasi Arab</h3>
+                    <p class="font-body-md text-body-md text-text-secondary line-clamp-3">Perpaduan beras basmati wangi,
+                        daging rempah empuk, dan aroma khas Timur Tengah...</p>
+                    <div class="mt-auto pt-md flex justify-between items-center border-t border-border-subtle">
+                        <span class="font-h3 text-h3 text-primary">Rp 125.000</span>
+                        <button class="text-primary hover:text-text-accent transition-colors"><span
+                                class="material-symbols-outlined">add_circle</span></button>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div
+                class="bg-surface rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.2)] border border-border-subtle group hover:-translate-y-1 transition-transform duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img alt="Nasi Tumpeng"
+                        class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                        data-alt="A beautiful, editorial style photo of Nasi Tumpeng, a classic Indonesian celebratory dish featuring a cone of yellow rice surrounded by various traditional sides like fried chicken and vegetables. Served on a traditional woven tray. The background is a rich, dark forest green, with soft, directional lighting highlighting the textures and vibrant colors of the food. Premium home catering vibe."
+                        src="https://lh3.googleusercontent.com/aida/AP1WRLsV6hTTWQ_qO2ZZCKAMnVOhf1ogye88-UWQyWoZMp-mLDJD_kkvGkCvzMFQpbkQP058vaIJDEJMXv_nIJ5NZVFK9KYol-1MPVJ4vZv83zXMSkVjrs_LxPhVaEfdPGFlanPigPWq5E1pOv_Tiyojcd1P_LZbrPMNSBMKL-7ENtgNP6ATxPbXx62XXzszs1vEdM4kfaxrd5PfTx7pPrgM14uB0CUQAnYBoeBRP5WEU3t9ZxR45XBTF3nYDF_w" />
+                    <div
+                        class="absolute top-md right-md bg-surface-container px-sm py-xs rounded-full flex items-center gap-xs shadow-md border border-border-subtle">
+                        <span class="material-symbols-outlined text-text-accent text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="font-label-sm text-on-surface">4.9</span>
+                    </div>
+                </div>
+                <div class="p-lg flex flex-col gap-md">
+                    <h3 class="font-h3 text-h3 text-text-accent">Nasi Tumpeng</h3>
+                    <p class="font-body-md text-body-md text-text-secondary line-clamp-3">Ikon selebrasi Nusantara. Nasi
+                        kuning gurih dikelilingi aneka lauk pauk tradisional...</p>
+                    <div class="mt-auto pt-md flex justify-between items-center border-t border-border-subtle">
+                        <span class="font-h3 text-h3 text-primary">Rp 85.000</span>
+                        <button class="text-primary hover:text-text-accent transition-colors"><span
+                                class="material-symbols-outlined">add_circle</span></button>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div
+                class="bg-surface rounded-xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.2)] border border-border-subtle group hover:-translate-y-1 transition-transform duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img alt="Nasi Kotak"
+                        class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                        data-alt="An elegant, modern presentation of a premium Nasi Kotak (boxed meal) inside a high-quality wooden bento box with a clear lid. Inside are neat compartments containing yellow rice, spicy shrimp, satay, and traditional sweets. The setting is bright and clean on a marble surface with palm leaves, suggesting a luxurious, practical catering option for warm family gatherings."
+                        src="https://lh3.googleusercontent.com/aida/AP1WRLtYd-meIOrCpfsVBBvQMAY8x7tzF-rHhqURZjLRiHpXo07YjDvHw6Zkd4Cdy48MQ8sFyU75fiF8TaBNkoLNFslnBwq_-qBSXxgZPwPlr_1NbKdwF9_0rhKn9VJmiJzguP9jxgi0U1nn5aTurw9HVI09kum1EN5QsEU2ITUpQbs87fRLOT-EEYBqzsqOF9ZXcFCild5trEFNC2shUPp1zEWusKxU3Qw5fa1wogV0IaQfZO-3VDJANsOb9y9_" />
+                    <div
+                        class="absolute top-md right-md bg-surface-container px-sm py-xs rounded-full flex items-center gap-xs shadow-md border border-border-subtle">
+                        <span class="material-symbols-outlined text-text-accent text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="font-label-sm text-on-surface">4.7</span>
+                    </div>
+                </div>
+                <div class="p-lg flex flex-col gap-md">
+                    <h3 class="font-h3 text-h3 text-text-accent">Nasi Kotak</h3>
+                    <p class="font-body-md text-body-md text-text-secondary line-clamp-3">Sajian praktis nan elegan.
+                        Pilihan tepat untuk kumpul keluarga yang hangat dan akrab.</p>
+                    <div class="mt-auto pt-md flex justify-between items-center border-t border-border-subtle">
+                        <span class="font-h3 text-h3 text-primary">Rp 45.000</span>
+                        <button class="text-primary hover:text-text-accent transition-colors"><span
+                                class="material-symbols-outlined">add_circle</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section class="py-3xl px-lg max-w-7xl mx-auto border-t border-border-subtle" id="testimonials">
+        <div class="text-center mb-2xl">
+            <h2 class="font-h2 text-h2 text-primary mb-sm">Cerita Bahagia Mereka</h2>
+            <p class="font-body-md text-body-md text-text-secondary">Kepercayaan keluarga Anda adalah kebanggaan kami.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+            <div class="bg-surface p-lg rounded-xl border border-border-subtle shadow-lg">
+                <div class="flex items-center gap-sm mb-md text-text-accent">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface italic mb-lg">"Nasi tumpengnya luar biasa!
+                    Tampilannya sangat mewah dan rasanya benar-benar autentik. Semua tamu keluarga memuji sajian ini."
+                </p>
+                <div class="flex items-center gap-md">
+                    <div
+                        class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold">
+                        IB</div>
+                    <div>
+                        <p class="font-label-sm text-on-surface font-bold">Ibu Budi</p>
+                        <p class="font-label-sm text-text-secondary">Arisan Keluarga</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-surface p-lg rounded-xl border border-border-subtle shadow-lg">
+                <div class="flex items-center gap-sm mb-md text-text-accent">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface italic mb-lg">"Pesan Nasi Kotak untuk acara syukuran
+                    kecil di rumah. Kemasannya sangat rapi dan elegan, rasanya pun mantap. Sangat direkomendasikan!"</p>
+                <div class="flex items-center gap-md">
+                    <div
+                        class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold">
+                        PA</div>
+                    <div>
+                        <p class="font-label-sm text-on-surface font-bold">Pak Andi</p>
+                        <p class="font-label-sm text-text-secondary">Syukuran Rumah</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-surface p-lg rounded-xl border border-border-subtle shadow-lg">
+                <div class="flex items-center gap-sm mb-md text-text-accent">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface italic mb-lg">"Nasi Arabnya juara! Dagingnya empuk
+                    dan bumbunya meresap sempurna. Pengiriman juga tepat waktu. Terima kasih Kateringku."</p>
+                <div class="flex items-center gap-md">
+                    <div
+                        class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold">
+                        SR</div>
+                    <div>
+                        <p class="font-label-sm text-on-surface font-bold">Sari &amp; Rian</p>
+                        <p class="font-label-sm text-text-secondary">Ulang Tahun Pernikahan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Location & Contact -->
+    <section class="py-3xl px-lg max-w-7xl mx-auto border-t border-border-subtle" id="location">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2xl items-center">
+            <div class="flex flex-col gap-lg">
+                <h2 class="font-h2 text-h2 text-primary">Kunjungi Dapur Kami</h2>
+                <p class="font-body-md text-body-md text-text-secondary">Diskusikan kebutuhan acara Anda secara langsung
+                    atau hubungi kami melalui WhatsApp untuk pemesanan cepat.</p>
+                <div class="flex flex-col gap-md mt-md">
+                    <div class="flex items-start gap-md">
+                        <span class="material-symbols-outlined text-primary mt-1">location_on</span>
+                        <div>
+                            <p class="font-label-sm text-on-surface font-bold">Alamat</p>
+                            <p class="font-body-md text-text-secondary">Jl. Kuliner Mewah No. 88, Kebayoran Baru,
+                                Jakarta Selatan</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-md">
+                        <span class="material-symbols-outlined text-primary mt-1">schedule</span>
+                        <div>
+                            <p class="font-label-sm text-on-surface font-bold">Jam Operasional</p>
+                            <p class="font-body-md text-text-secondary">Senin - Minggu: 08.00 - 20.00 WIB</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-lg">
+                    <button
+                        class="bg-primary text-background px-lg py-md rounded-lg font-label-sm font-bold flex items-center gap-sm hover:opacity-90 transition-opacity">
+                        <span class="material-symbols-outlined">chat</span>
+                        Hubungi via WhatsApp
+                    </button>
+                </div>
+            </div>
+            <div
+                class="h-[400px] w-full rounded-xl overflow-hidden border border-border-subtle relative bg-surface-variant flex items-center justify-center">
+                <!-- Map Placeholder Image -->
+                <img alt="Map Location" class="object-cover w-full h-full opacity-50"
+                    data-alt="A stylized, high-end digital map illustration showing a location pin in a sophisticated urban area. The map uses a dark mode color palette, primarily deep forest greens and subtle gold accents for roads and landmarks, matching the overall premium catering website design. The style is clean, modern, and minimalist."
+                    data-location="Jakarta Selatan"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaNLtURb22QyU9ad92alcEES3kEuFLLsAciyguroNKX_0WesC1WXXNH_as1jj3EoLOwIBtNl-67ZIeEF5Sn524tpbLWevG3qdGEtm8Hf9lhvOk8UeJIIklTNh5d7EO6VcFoNor5BJNYfTjZh0teWYpPXHt-z1fHEFB0qRUulXGqT9FJoVDaf8PySdCkgehPd65phTJ1WHDA8ZpyIdAWISDxTdB9cr2DP4IIOPFdb0DwNelwjbR1WO6IA" />
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span class="material-symbols-outlined text-primary text-[48px]"
+                        style="font-variation-settings: 'FILL' 1;">location_on</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="w-full mt-3xl bg-background border-t border-border-subtle transition-colors duration-200">
+        <div class="flex flex-col md:flex-row justify-between items-center px-lg py-2xl max-w-7xl mx-auto">
+            <div class="font-h3 text-h3 text-primary mb-lg md:mb-0">Kateringku</div>
+            <div class="flex flex-wrap justify-center gap-lg mb-lg md:mb-0">
+                <a class="font-body-md text-body-md text-text-secondary hover:text-accent transition-colors"
+                    href="#">Privacy Policy</a>
+                <a class="font-body-md text-body-md text-text-secondary hover:text-accent transition-colors"
+                    href="#">Terms of Service</a>
+                <a class="font-body-md text-body-md text-text-secondary hover:text-accent transition-colors"
+                    href="#">FAQ</a>
+                <a class="font-body-md text-body-md text-text-secondary hover:text-accent transition-colors"
+                    href="#">Careers</a>
+            </div>
+            <p class="font-body-md text-body-md text-text-secondary text-center md:text-right">© 2024 Kateringku.
+                Artisanal Home Catering.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
